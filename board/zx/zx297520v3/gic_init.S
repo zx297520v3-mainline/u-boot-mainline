@@ -41,7 +41,12 @@ zx_gic_secure_setup:
 	mov	r3, #0x131			@ non-secure
 	mcr	p15, 0, r3, c1, c1, 0
 
-	@ AP_PPI_MODE_REG: Configure timer PPIs (10, 11, 13, 14) to active-low.
+	@ AP_PPI_MODE_REG: Configure timer PPIs (10, 11, 13, 14) and the PMU PPI (7)
+	@ to active-low.
+	@ TODO: Wouldn't it be ABI-wise better to configure all PPIs to active low?
+	ldr	r3, =0xF22020a4
+	ldr	r4, =0x40
+	str	r4, [r3]
 	ldr	r3, =0xF22020a8
 	ldr	r4, =0x50
 	str	r4, [r3]
